@@ -17,7 +17,7 @@ const isActive = (href: string) =>
     <a href="/" class="font-serif text-xl font-bold tracking-tight text-ink-900">
       metisAILab
     </a>
-    <nav class="flex gap-4 sm:gap-6 text-sm font-medium text-stone-700">
+    <nav class="hidden sm:flex gap-4 sm:gap-6 text-sm font-medium text-stone-700" aria-label="Primary navigation">
       {LINKS.map((link) => (
         <a
           href={link.href}
@@ -31,5 +31,24 @@ const isActive = (href: string) =>
         </a>
       ))}
     </nav>
+    <details class="sm:hidden relative">
+      <summary class="list-none cursor-pointer rounded-md border border-stone-300 px-3 py-2 text-sm font-semibold text-ink-900 hover:bg-white/60" aria-label="Toggle navigation">
+        Menu
+      </summary>
+      <nav class="absolute right-0 top-12 w-52 rounded-xl border border-stone-200 bg-cream-100 p-2 shadow-xl" aria-label="Mobile navigation">
+        {LINKS.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'block rounded-lg px-3 py-2.5 text-sm font-medium text-stone-700 hover:bg-white/70 hover:text-ink-900',
+              isActive(link.href) && 'bg-white/70 text-ink-900 font-semibold'
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </details>
   </div>
 </header>
