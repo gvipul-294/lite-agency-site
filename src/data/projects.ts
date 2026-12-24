@@ -9,7 +9,7 @@ export const PROJECTS: Project[] = [
     role: 'Frontend Product Engineering',
     yearRange: '2026',
     techStack: ['CRM', 'Dashboard', 'Web App'],
-    links: { live: 'https://crmfrontend-6w737dd3t-gvipul-294s-projects.vercel.app/o/7d0f6a2e-0000-4000-8000-000000000001/dashboard' },
+    links: { live: 'https://crm-frontend-git-main-gvipul-294s-projects.vercel.app/o/7d0f6a2e-0000-4000-8000-000000000001/dashboard' },
     featured: true
   },
   {
